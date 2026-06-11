@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { COLOR } from "@/lib/cards/registry";
+import { modeMeta } from "@/lib/cards/modes";
 import type { Feed } from "@/lib/cards/schema";
 import { EXAMPLE_FEED } from "@/lib/cards/example";
 import { exportCardPng, downloadAllPng, downloadPdf, downloadZip } from "@/lib/cards/exports";
@@ -134,7 +135,10 @@ export function CardViewer({ initialData, onBack, onSave, onDelete, saveLabel }:
             <span className="dot" />
             <div style={{ minWidth: 0 }}>
               <div className="topic">{data.topic || "Learning Cards"}</div>
-              <div className="sub">{data.subtitle || data.cards.length + " cards"}</div>
+              <div className="sub">
+                {data.subtitle || data.cards.length + " cards"}
+                {modeMeta(data.mode) && " · " + modeMeta(data.mode)!.label}
+              </div>
             </div>
           </div>
           <div className="controls">
@@ -157,9 +161,9 @@ export function CardViewer({ initialData, onBack, onSave, onDelete, saveLabel }:
         tabIndex={0}
         onScroll={() => { updateProgress(); updateActive(); }}
       >
-        <Cover topic={data.topic} subtitle={data.subtitle} total={data.cards.length} onExport={handleExportCard} />
+        <Cover topic={data.topic} subtitle={data.subtitle} total={data.cards.length} mode={data.mode} onExport={handleExportCard} />
         {data.cards.map((c, i) => (
-          <Card key={i} card={c} i={i} total={data.cards.length} onExport={handleExportCard} />
+          <Card key={i} card={c} i={i} total={data.cards.length} mode={data.mode} onExport={handleExportCard} />
         ))}
       </main>
       <div className="counter" ref={counterRef}>00 / {String(data.cards.length).padStart(2, "0")}</div>

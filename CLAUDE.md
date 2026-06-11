@@ -33,6 +33,7 @@ skill (producer) must stay in sync on this contract:
 {
   "topic": "Feed title",
   "subtitle": "Optional one-line hook",
+  "mode": "Optional: eli9 | crash-course | expert | cheat-sheet | mastery | lite",
   "cards": [
     {
       "type": "hook | concept | analogy | fact | tip | caution | comparison | code | quiz | links | recap",
@@ -48,7 +49,28 @@ skill (producer) must stay in sync on this contract:
 ```
 
 Runtime validation is deliberately lenient (only `cards` non-empty is enforced; unknown
-types fall back to concept styling), matching the legacy app.
+types fall back to concept styling, unrecognized/missing `mode` falls back to default
+styling/density), matching the legacy app.
+
+### Generation modes
+
+`mode` is an optional top-level field that adjusts both generation depth/tone (for the
+`learning-cards` skill) and visual presentation (accent badge + density in the app).
+Colors/icons/density live in `lib/cards/modes.ts` (the consumer-side source of truth) —
+update both that file and this table together, then sync the guidance column into
+`~/.claude/skills/learning-cards/SKILL.md`.
+
+| `mode` value | Label | Card count | Body length | Tone / generation guidance |
+|---|---|---|---|---|
+| `eli9` | ELI9 | 8-14 | 1-2 short sentences | Simple words, short sentences, analogy-heavy, playful, no jargon |
+| `crash-course` | Crash Course | 10-16 | 1-3 sentences | Hits the highlights fast, light on theory, practical framing |
+| `expert` | Expert | 12-20 | 2-4 sentences | Technical depth, precise terminology, edge cases and trade-offs |
+| `cheat-sheet` | Cheat Sheet | 10-20 | 1 terse fragment | Reference/lookup format — commands, syntax, minimal prose |
+| `mastery` | Mastery | 16-24 | 3-5 sentences | Comprehensive, multi-angle, more comparison/code/caution cards |
+| `lite` | Lite | 6-10 | 1 sentence | Bare essentials only, fewest cards, shortest bodies |
+
+If `mode` is omitted or unrecognized, the app shows no badge and uses default density
+(backward compatible with feeds created before this field existed).
 
 ## Architecture
 
@@ -57,6 +79,9 @@ types fall back to concept styling), matching the legacy app.
 - `lib/cards/registry.ts` — `COLOR` / `ICON` / `LABEL` maps per card type. **When adding a
   new card type, update all three plus the schema/table in
   `~/.claude/skills/learning-cards/SKILL.md`.**
+- `lib/cards/modes.ts` — `MODE` map of generation-mode metadata (color, icon, density,
+  generation guidance) per `mode` value, plus `modeMeta()`/`modeVars()` helpers. Mirrors
+  `registry.ts` for card types — see the "Generation modes" table above.
 - `lib/cards/parse.ts` — `parseFeed()`: strips code fences/surrounding prose from pasted
   text, parses, validates against `lib/cards/schema.ts` (zod).
 - `lib/cards/exports.ts` — PNG (`html2canvas`), PDF (`jsPDF`, hand-drawn dark document,

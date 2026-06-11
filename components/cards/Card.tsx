@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { COLOR, ICON, LABEL, rgba } from "@/lib/cards/registry";
+import { modeMeta, modeVars } from "@/lib/cards/modes";
 import type { CardData } from "@/lib/cards/schema";
 import { useInView } from "./useInView";
 
@@ -14,22 +15,25 @@ const SAVE_ICON = (
   <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14" /></svg>
 );
 
-export function Card({ card, i, total, onExport }: {
+export function Card({ card, i, total, mode, onExport }: {
   card: CardData;
   i: number;
   total: number;
+  mode?: string;
   onExport: (el: HTMLElement, i: number) => void;
 }) {
   const type = (card.type || "concept").toLowerCase();
   const { ref, inView } = useInView<HTMLElement>();
   const [revealed, setRevealed] = useState(false);
   const idx = String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+  const density = modeMeta(mode)?.density || "default";
 
   return (
     <article
       ref={ref}
       className={`card type-${type}` + (inView ? " in" : "")}
       data-color={COLOR[type] || COLOR.cover}
+      data-density={density}
       style={typeVars(type)}
     >
       <span className="glow" />
@@ -76,18 +80,21 @@ export function Card({ card, i, total, onExport }: {
   );
 }
 
-export function Cover({ topic, subtitle, total, onExport }: {
+export function Cover({ topic, subtitle, total, mode, onExport }: {
   topic?: string;
   subtitle?: string;
   total: number;
+  mode?: string;
   onExport: (el: HTMLElement, i: number) => void;
 }) {
   const { ref, inView } = useInView<HTMLElement>();
+  const meta = modeMeta(mode);
   return (
     <article
       ref={ref}
       className={"card cover" + (inView ? " in" : "")}
       data-color={COLOR.cover}
+      data-density={meta?.density || "default"}
       style={typeVars("cover")}
     >
       <button
@@ -99,7 +106,15 @@ export function Cover({ topic, subtitle, total, onExport }: {
       <div className="kicker">Learning feed</div>
       <h1 className="cover-topic">{topic || "Untitled"}</h1>
       {subtitle && <p className="cover-sub">{subtitle}</p>}
-      <div className="cover-meta"><span className="pip" />{total} cards · scroll or swipe to learn</div>
+      <div className="cover-meta">
+        <span className="pip" />{total} cards · scroll or swipe to learn
+        {meta && (
+          <span className="mode-badge" style={modeVars(meta)}>
+            <svg viewBox="0 0 24 24" dangerouslySetInnerHTML={{ __html: meta.icon }} />
+            {meta.label}
+          </span>
+        )}
+      </div>
     </article>
   );
 }
