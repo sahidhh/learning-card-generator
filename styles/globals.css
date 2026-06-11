@@ -141,6 +141,7 @@ pre.code code{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#D
 .btn.primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px rgba(124,108,240,.8)}
 .btn.ghost{background:transparent;color:var(--muted)}
 .btn.primary:hover{filter:brightness(1.07)} .btn.ghost:hover{color:var(--text)}
+.btn:disabled{opacity:.6;cursor:default}
 .close{width:100%;margin-top:9px}
 .err{margin-top:12px;padding:11px 13px;border-radius:11px;font-size:13px;line-height:1.45;background:rgba(255,123,84,.13);border:1px solid rgba(255,123,84,.34);color:#FFD7C7}
 .err[hidden]{display:none}

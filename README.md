@@ -3,7 +3,8 @@
 Personal control center — a mobile-first Next.js app that hosts mini-apps:
 
 - **Learning Cards** (`/cards`) — paste a JSON feed from the `learning-cards` Claude Code
-  skill and scroll/swipe through it; save feeds to your library; export PNG / PDF / MD / ZIP.
+  skill, generate one with AI, or scroll/swipe through a saved one; save feeds to your
+  library; export PNG / PDF / MD / ZIP.
 - **Expenses** — coming soon (bank statement CSV/Excel → graphs).
 
 The original single-file version of Learning Cards lives untouched in
@@ -29,6 +30,21 @@ can't be saved.
    (Project Settings → API).
 
 With env vars present, middleware protects every route behind `/login`.
+
+## Enable AI card generation (OpenRouter)
+
+1. Create a free account at [openrouter.ai](https://openrouter.ai) and generate an API
+   key (Settings → Keys).
+2. Add to `.env.local`:
+   ```
+   OPENROUTER_API_KEY=sk-or-...
+   ```
+3. `OPENROUTER_MODEL` is optional and defaults to a free model
+   (`deepseek/deepseek-chat-v3-0324:free`). Other free options include
+   `meta-llama/llama-3.3-70b-instruct:free` and `google/gemini-2.0-flash-exp:free`.
+
+Without `OPENROUTER_API_KEY`, the "Generate with AI" button shows a configuration
+error but the rest of the app works normally.
 
 ## Deploy (Vercel)
 

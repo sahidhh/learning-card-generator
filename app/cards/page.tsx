@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { CardViewer } from "@/components/cards/CardViewer";
 import { PasteSheet } from "@/components/cards/PasteSheet";
+import { ChatSheet } from "@/components/cards/ChatSheet";
 import { useToast } from "@/components/shell/ToastProvider";
 import { EXAMPLE_FEED } from "@/lib/cards/example";
 import { listFeeds, saveFeed, type SavedFeed } from "@/lib/cards/feeds";
@@ -17,6 +18,7 @@ export default function CardsPage() {
   const [feeds, setFeeds] = useState<SavedFeed[] | null>(null);
   const [listError, setListError] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [viewing, setViewing] = useState<Feed | null>(null);
   const configured = isSupabaseConfigured();
 
@@ -47,6 +49,7 @@ export default function CardsPage() {
 
         <div className="sheet-actions" style={{ marginTop: 0 }}>
           <button className="btn primary" onClick={() => setSheetOpen(true)}>Paste JSON</button>
+          <button className="btn ghost" onClick={() => setChatOpen(true)}>Generate with AI</button>
           <button className="btn ghost" onClick={() => setViewing(EXAMPLE_FEED)}>Load example</button>
         </div>
 
@@ -85,6 +88,13 @@ export default function CardsPage() {
           initialValue=""
           onRender={(d) => { setSheetOpen(false); setViewing(d); }}
           onClose={() => setSheetOpen(false)}
+        />
+      )}
+
+      {chatOpen && (
+        <ChatSheet
+          onRender={(d) => { setChatOpen(false); setViewing(d); }}
+          onClose={() => setChatOpen(false)}
         />
       )}
     </div>

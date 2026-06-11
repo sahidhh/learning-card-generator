@@ -8,6 +8,7 @@ import { exportCardPng, downloadAllPng, downloadPdf, downloadZip } from "@/lib/c
 import { useToast } from "@/components/shell/ToastProvider";
 import { Card, Cover } from "./Card";
 import { PasteSheet } from "./PasteSheet";
+import { ChatSheet } from "./ChatSheet";
 
 type Mode = "feed" | "deck";
 
@@ -22,6 +23,7 @@ export function CardViewer({ initialData, onBack, onSave, onDelete, saveLabel }:
   const [mode, setMode] = useState<Mode>("feed");
   const [menuOpen, setMenuOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const toast = useToast();
 
   const stageRef = useRef<HTMLElement>(null);
@@ -168,6 +170,7 @@ export function CardViewer({ initialData, onBack, onSave, onDelete, saveLabel }:
         <nav className="menu" onClick={(e) => e.stopPropagation()}>
           <button onClick={menuAction(() => setSheetOpen(true))}><span className="mk">✎</span> Paste / edit JSON</button>
           <button onClick={menuAction(() => { setData(EXAMPLE_FEED); toast("Loaded MCP example"); })}><span className="mk">↺</span> Load MCP example</button>
+          <button onClick={menuAction(() => setChatOpen(true))}><span className="mk">✨</span> Generate with AI</button>
           {onSave && (
             <>
               <div className="sep" />
@@ -192,6 +195,13 @@ export function CardViewer({ initialData, onBack, onSave, onDelete, saveLabel }:
           initialValue={JSON.stringify(data, null, 2)}
           onRender={(d) => { setData(d); setSheetOpen(false); toast("Feed rendered"); }}
           onClose={() => setSheetOpen(false)}
+        />
+      )}
+
+      {chatOpen && (
+        <ChatSheet
+          onRender={(d) => { setData(d); setChatOpen(false); toast("Generated new feed"); }}
+          onClose={() => setChatOpen(false)}
         />
       )}
     </div>

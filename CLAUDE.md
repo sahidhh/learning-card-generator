@@ -22,6 +22,9 @@ cards app consumes) is installed at the user level in `~/.claude/skills/learning
   in `.env.local`, the app runs open: no login, feeds render/export but can't be saved
   (middleware and save UI degrade gracefully). With them set, `middleware.ts` gates every
   route behind `/login` (email+password, single user). DB schema: `supabase/schema.sql`.
+- **AI generation is optional.** Without `OPENROUTER_API_KEY` in `.env.local`, the
+  "Generate with AI" action shows a configuration error; everything else works. Optional
+  `OPENROUTER_MODEL` overrides the default free model (`deepseek/deepseek-chat-v3-0324:free`).
 - Deploys to Vercel; PWA manifest in `public/manifest.webmanifest`.
 
 ## The card feed JSON schema
@@ -65,8 +68,12 @@ types fall back to concept styling), matching the legacy app.
 - `lib/cards/feeds.ts` — Supabase CRUD for the `feeds` table (RLS per user).
 - `components/cards/CardViewer.tsx` — the viewer: Feed/Deck mode toggle (Deck = CSS
   scroll-snap), scroll-driven ambient color + progress bar + counter (imperative via refs),
-  ⋯ menu (paste/example/save/exports). `Card.tsx` renders each type; fade-in handled by
-  `useInView.ts`.
+  ⋯ menu (paste/example/AI generate/save/exports). `Card.tsx` renders each type; fade-in
+  handled by `useInView.ts`.
+- `components/cards/ChatSheet.tsx` + `app/api/generate-cards/route.ts` — "Generate with
+  AI": posts a topic to the route, which calls OpenRouter with a system prompt describing
+  the schema and returns raw text; the client validates it with `parseFeed()`, same as
+  pasted JSON.
 - `components/shell/` — `BottomNav`, `ToastProvider` (`useToast()`), `SignOutButton`.
 - All visual styling lives in `styles/globals.css` (design tokens + card CSS ported
   verbatim from the legacy app — preserve its look when editing).
