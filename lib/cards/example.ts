@@ -5,6 +5,7 @@ import type { Feed } from "./schema";
 export const EXAMPLE_FEED: Feed = {
   topic: "Model Context Protocol",
   subtitle: "the USB-C port for AI apps — one plug for every tool",
+  mode: "expert",
   cards: [
     { type: "hook", title: "One plug for every tool", body: "Wiring an AI app to your tools used to mean writing custom glue for every single pairing. MCP is one open standard, so any app can talk to any tool without bespoke code each time." },
     { type: "concept", title: "What MCP actually is", body: "An open standard (from Anthropic, late 2024) that lets LLM apps call tools, read data, and reuse prompts from any compliant server. Under the hood it's just JSON-RPC 2.0 messages." },

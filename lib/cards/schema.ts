@@ -23,9 +23,15 @@ export const cardSchema = z.looseObject({
 export const feedSchema = z.looseObject({
   topic: z.string().optional(),
   subtitle: z.string().optional(),
+  mode: z.string().optional(),
   cards: z.array(cardSchema).min(1),
 });
 
 export type LinkItem = z.infer<typeof linkItemSchema>;
 export type CardData = z.infer<typeof cardSchema>;
 export type Feed = z.infer<typeof feedSchema>;
+
+// Generation modes — see lib/cards/modes.ts for metadata (color, icon, density,
+// generation guidance) and CLAUDE.md for the full producer/consumer contract.
+export const MODE_IDS = ["eli9", "crash-course", "expert", "cheat-sheet", "mastery", "lite"] as const;
+export type ModeId = typeof MODE_IDS[number];
