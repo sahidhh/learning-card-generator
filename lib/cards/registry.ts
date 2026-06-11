@@ -5,7 +5,7 @@
 export const COLOR: Record<string, string> = {
   hook: "#F2B441", concept: "#5BA3F5", analogy: "#3FC9B0", fact: "#F26D9B", tip: "#5FD68A",
   caution: "#FF7B54", comparison: "#45D6E0", code: "#9B8CFF", quiz: "#C77DFF", links: "#8AA0FF",
-  recap: "#E0C56A", cover: "#7C6CF0",
+  recap: "#E0C56A", cover: "#7C6CF0", diagram: "#4FA8E0",
 };
 
 export const ICON: Record<string, string> = {
@@ -20,12 +20,13 @@ export const ICON: Record<string, string> = {
   quiz: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 4.2 2c0 1.6-2.1 2-2.1 3.6M12 18h.01"/>',
   links: '<path d="M9 12a3 3 0 0 1 3-3h3a3 3 0 0 1 0 6h-1"/><path d="M15 12a3 3 0 0 1-3 3H9a3 3 0 0 1 0-6h1"/>',
   recap: '<path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M9 8h6M9 11.5h4"/>',
+  diagram: '<rect x="3" y="4" width="6" height="5" rx="1.3"/><rect x="15" y="4" width="6" height="5" rx="1.3"/><rect x="9" y="15" width="6" height="5" rx="1.3"/><path d="M9 6.5H6a3 3 0 0 0 3 3M15 6.5h3a3 3 0 0 1-3 3M12 11.5V15"/>',
 };
 
 export const LABEL: Record<string, string> = {
   hook: "Why care", concept: "Concept", analogy: "Like this", fact: "Did you know", tip: "Tip",
   caution: "Watch out", comparison: "Compare", code: "Code", quiz: "Quiz", links: "Go deeper",
-  recap: "Recap",
+  recap: "Recap", diagram: "Diagram",
 };
 
 export function rgba(hex: string, a: number): string {

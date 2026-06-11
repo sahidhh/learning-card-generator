@@ -138,7 +138,7 @@ async function buildPdf(DATA: Feed) {
       flow(card.answer, 10.5, T_BODY, "normal", 15);
     }
 
-    if (type === "links" && Array.isArray(card.items)) {
+    if ((type === "links" || type === "diagram") && Array.isArray(card.items)) {
       y += 4;
       card.items.forEach((it) => {
         need(20);
@@ -179,7 +179,7 @@ export function buildMarkdown(DATA: Feed): string {
       if (card.answer) L.push("", "**A:** " + card.answer);
     } else if (card.body) { L.push("", card.body); }
     if (card.code) { L.push("", "```" + (card.lang || ""), card.code, "```"); }
-    if (type === "links" && Array.isArray(card.items)) {
+    if ((type === "links" || type === "diagram") && Array.isArray(card.items)) {
       L.push("");
       card.items.forEach((it) => {
         const lab = it.url ? "[" + it.label + "](" + it.url + ")" : "**" + it.label + "**";

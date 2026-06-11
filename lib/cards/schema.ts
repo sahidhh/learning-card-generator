@@ -33,5 +33,5 @@ export type Feed = z.infer<typeof feedSchema>;
 
 // Generation modes — see lib/cards/modes.ts for metadata (color, icon, density,
 // generation guidance) and CLAUDE.md for the full producer/consumer contract.
-export const MODE_IDS = ["eli9", "crash-course", "expert", "cheat-sheet", "mastery", "lite"] as const;
+export const MODE_IDS = ["eli9", "crash-course", "expert", "cheat-sheet", "mastery", "deep-dive", "lite"] as const;
 export type ModeId = typeof MODE_IDS[number];

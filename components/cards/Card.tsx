@@ -11,6 +11,15 @@ export function typeVars(type: string): React.CSSProperties {
   return { "--c": c, "--c-soft": rgba(c, 0.14), "--c-line": rgba(c, 0.32) } as React.CSSProperties;
 }
 
+function chartRows(items: { label: string; note?: string }[]) {
+  const parsed = items.map((it) => {
+    const m = (it.note || "").match(/-?[\d.]+/);
+    return { ...it, val: m ? parseFloat(m[0]) : 0 };
+  });
+  const max = Math.max(1, ...parsed.map((p) => p.val));
+  return parsed.map((p) => ({ ...p, pct: Math.max(2, (p.val / max) * 100) }));
+}
+
 const SAVE_ICON = (
   <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14" /></svg>
 );
@@ -66,6 +75,34 @@ export function Card({ card, i, total, mode, onExport }: {
                   ? <a className="llabel" href={it.url} target="_blank" rel="noopener">{it.label}</a>
                   : <span className="llabel">{it.label}</span>}
                 {it.note && <div className="lnote">{it.note}</div>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {type === "diagram" && Array.isArray(card.items) && card.lang === "chart" && (
+        <ul className="diagram-chart">
+          {chartRows(card.items).map((it, k) => (
+            <li key={k}>
+              <div className="dc-row">
+                <span className="dc-label">{it.label}</span>
+                <span className="dc-value">{it.note}</span>
+              </div>
+              <div className="dc-track">
+                <div className="dc-fill" style={{ width: `${it.pct}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {type === "diagram" && Array.isArray(card.items) && card.lang !== "chart" && (
+        <ul className="diagram-flow">
+          {card.items.map((it, k) => (
+            <li key={k}>
+              <span className="mk" />
+              <span className="ftext">
+                <span className="flabel">{it.label}</span>
+                {it.note && <div className="fnote">{it.note}</div>}
               </span>
             </li>
           ))}

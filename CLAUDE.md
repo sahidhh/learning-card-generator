@@ -36,10 +36,10 @@ skill (producer) must stay in sync on this contract:
 {
   "topic": "Feed title",
   "subtitle": "Optional one-line hook",
-  "mode": "Optional: eli9 | crash-course | expert | cheat-sheet | mastery | lite",
+  "mode": "Optional: eli9 | crash-course | expert | cheat-sheet | mastery | deep-dive | lite",
   "cards": [
     {
-      "type": "hook | concept | analogy | fact | tip | caution | comparison | code | quiz | links | recap",
+      "type": "hook | concept | analogy | fact | tip | caution | comparison | code | quiz | links | recap | diagram",
       "title": "Required",
       "body": "Required (1-3 short sentences)",
       "code": "Optional snippet",
@@ -54,6 +54,10 @@ skill (producer) must stay in sync on this contract:
 Runtime validation is deliberately lenient (only `cards` non-empty is enforced; unknown
 types fall back to concept styling, unrecognized/missing `mode` falls back to default
 styling/density), matching the legacy app.
+
+`lang` is context-dependent: on `code` cards it's the snippet's language (e.g. `python`,
+`bash`, `text`); on `diagram` cards it selects the render sub-style (`flow` | `chart`,
+default `flow`).
 
 ### Generation modes
 
@@ -70,6 +74,7 @@ update both that file and this table together, then sync the guidance column int
 | `expert` | Expert | 12-20 | 2-4 sentences | Technical depth, precise terminology, edge cases and trade-offs |
 | `cheat-sheet` | Cheat Sheet | 10-20 | 1 terse fragment | Reference/lookup format — commands, syntax, minimal prose |
 | `mastery` | Mastery | 16-24 | 3-5 sentences | Comprehensive, multi-angle, more comparison/code/caution cards |
+| `deep-dive` | Deep Dive | 14-20 | 2-4 sentences | Detailed, structured explanation; weaves in 1-3 `diagram` cards (flow or chart) at key conceptual turning points — process flows, comparisons, data relationships. Diagrams stay occasional (1-3 per feed), not dominant |
 | `lite` | Lite | 6-10 | 1 sentence | Bare essentials only, fewest cards, shortest bodies |
 
 If `mode` is omitted or unrecognized, the app shows no badge and uses default density

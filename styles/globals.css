@@ -94,6 +94,25 @@ pre.code code{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#D
 .links a.llabel:hover{border-bottom-color:var(--c)}
 .links .lnote{font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
 
+/* diagram — flow (vertical step list with connector) */
+.diagram-flow{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.diagram-flow li{display:flex;gap:11px;position:relative;padding-bottom:18px}
+.diagram-flow li:last-child{padding-bottom:0}
+.diagram-flow .mk{flex:0 0 auto;width:7px;height:7px;border-radius:50%;margin-top:7px;background:var(--c);box-shadow:0 0 8px var(--c);position:relative;z-index:1}
+.diagram-flow li:not(:last-child) .mk::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:2px;height:calc(100% + 4px);background:var(--c-line)}
+.diagram-flow .ftext{min-width:0}
+.diagram-flow .flabel{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.3}
+.diagram-flow .fnote{font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+
+/* diagram — chart (horizontal bar chart) */
+.diagram-chart{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+.diagram-chart li{display:flex;flex-direction:column;gap:5px}
+.diagram-chart .dc-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.diagram-chart .dc-label{font-size:14px;font-weight:600;color:var(--text);line-height:1.3}
+.diagram-chart .dc-value{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.diagram-chart .dc-track{height:10px;border-radius:6px;background:var(--border);overflow:hidden}
+.diagram-chart .dc-fill{height:100%;border-radius:6px;background:var(--c);box-shadow:0 0 10px var(--c-line);transition:width .4s ease}
+
 /* cover */
 .card.cover{padding:34px 24px 28px}
 .card.cover::before{display:none}
@@ -115,6 +134,12 @@ pre.code code{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#D
 .card[data-density="compact"] .ctitle{font-size:21px}
 .card[data-density="compact"] .cbody{font-size:14px;line-height:1.45}
 .card[data-density="compact"] pre.code code{font-size:11.5px}
+.card[data-density="compact"] .diagram-flow .flabel,
+.card[data-density="compact"] .diagram-chart .dc-label{font-size:13px}
+.card[data-density="compact"] .diagram-flow .fnote{font-size:12px}
+.card[data-density="compact"] .diagram-chart .dc-track{height:8px}
+.card[data-density="spacious"] .diagram-flow li{padding-bottom:20px}
+.card[data-density="spacious"] .diagram-chart{gap:16px}
 .stage.deck .card[data-density="compact"] .ctitle{font-size:27px}
 .stage.deck .card[data-density="compact"] .cbody{font-size:15px}
 

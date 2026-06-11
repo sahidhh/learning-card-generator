@@ -88,6 +88,19 @@ export const MODE: Record<ModeId, ModeMeta> = {
       tone: "Comprehensive, multi-angle, more comparison/code/caution cards",
     },
   },
+  "deep-dive": {
+    id: "deep-dive",
+    label: "Deep Dive",
+    description: "Detailed, structured walkthrough with diagrams",
+    color: "#4C9AFF",
+    icon: '<rect x="4" y="3" width="16" height="6" rx="2"/><rect x="4" y="10.5" width="16" height="6" rx="2"/><rect x="4" y="18" width="10" height="3" rx="1.5"/>',
+    density: "spacious",
+    guidance: {
+      cardCountRange: [14, 20],
+      bodyLength: "2-4 sentences",
+      tone: "Detailed, structured explanation; weave in 1-3 diagram cards (flow or chart) at key conceptual turning points — process flows, comparisons, data relationships. Diagrams are occasional (1-3 per feed), not dominant.",
+    },
+  },
   lite: {
     id: "lite",
     label: "Lite",

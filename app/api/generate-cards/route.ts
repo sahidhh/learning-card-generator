@@ -41,6 +41,12 @@ Card types — use a healthy mix, not just concept/fact:
   text) in addition to title/body (body = the question).
 - "links": a "go deeper" card. Instead of body, include "items": an array of
   { "label": "...", "note": "optional one-line description", "url": "optional URL" }.
+- "diagram": a lightweight visual — vertical step list or bar chart. Include
+  "items": an array of { "label": "...", "note": "..." } (3-6 entries) and
+  "lang": "flow" (ordered steps — note = optional detail) or "chart"
+  (categories — note = a short string with a leading number, e.g. "120ms",
+  auto-scaled into bars). Use occasionally (1-3 per feed) for processes,
+  sequences, or magnitude comparisons.
 - "recap": a closing summary card, body recaps the whole topic in a few sentences. Usually last.
 
 Rules:
@@ -48,7 +54,7 @@ Rules:
 - Include at least one "quiz" card (with "answer") and one "links" card with "items".
 - Keep "body" to ${bodyLength} — no fluff.
 - Only include "code"/"lang" on "code" cards, only "answer" on "quiz" cards, only
-  "items" on "links"/"recap" cards.${toneNote}
+  "items" on "links"/"recap"/"diagram" cards.${toneNote}
 - Your entire response must be parseable as a single JSON object.`;
 }
 
