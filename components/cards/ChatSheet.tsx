@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { parseFeed } from "@/lib/cards/parse";
-import type { Feed } from "@/lib/cards/schema";
+import { MODE, modeVars } from "@/lib/cards/modes";
+import { MODE_IDS, type Feed, type ModeId } from "@/lib/cards/schema";
 
 export function ChatSheet({ onRender, onClose }: {
   onRender: (feed: Feed) => void;
   onClose: () => void;
 }) {
   const [topic, setTopic] = useState("");
+  const [mode, setMode] = useState<ModeId | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -23,7 +25,7 @@ export function ChatSheet({ onRender, onClose }: {
       const res = await fetch("/api/generate-cards", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: topic.trim() }),
+        body: JSON.stringify({ prompt: topic.trim(), mode }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Generation failed.");
@@ -46,6 +48,23 @@ export function ChatSheet({ onRender, onClose }: {
           onChange={(e) => { setTopic(e.target.value); setError(null); }}
           onKeyDown={(e) => { if (e.key === "Enter") generate(); }}
         />
+        <div className="mode-label">Style</div>
+        <div className="mode-picker">
+          <button
+            type="button" className={"chip" + (mode === undefined ? " active" : "")}
+            disabled={loading} onClick={() => setMode(undefined)}
+          >
+            Standard
+          </button>
+          {MODE_IDS.map((id) => (
+            <button
+              key={id} type="button" className={"chip" + (mode === id ? " active" : "")}
+              style={modeVars(MODE[id])} disabled={loading} onClick={() => setMode(id)}
+            >
+              {MODE[id].label}
+            </button>
+          ))}
+        </div>
         {error && <div className="err">{error}</div>}
         <div className="sheet-actions">
           <button className="btn primary" onClick={generate} disabled={loading || !topic.trim()}>

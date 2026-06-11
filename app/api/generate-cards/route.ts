@@ -1,19 +1,32 @@
 import { NextResponse } from "next/server";
+import { MODE } from "@/lib/cards/modes";
+import { MODE_IDS, type ModeId } from "@/lib/cards/schema";
 
 const DEFAULT_MODEL = "deepseek/deepseek-chat-v3-0324:free";
 
-const SYSTEM_PROMPT = `You generate "learning card feed" JSON for a flashcard-style learning app.
+function buildSystemPrompt(mode?: ModeId): string {
+  const meta = mode ? MODE[mode] : undefined;
+  const cardCount = meta
+    ? `${meta.guidance.cardCountRange[0]}-${meta.guidance.cardCountRange[1]}`
+    : "8-14";
+  const bodyLength = meta?.guidance.bodyLength || "1-3 short, concrete sentences";
+  const modeField = meta ? `\n  "mode": "${meta.id}",` : "";
+  const toneNote = meta
+    ? `\n\nGeneration mode: "${meta.label}" (${meta.description}). Tone: ${meta.guidance.tone}.`
+    : "";
+
+  return `You generate "learning card feed" JSON for a flashcard-style learning app.
 
 Output ONLY a single JSON object — no prose, no markdown code fences, no explanation.
 
 Shape:
 {
   "topic": "Short feed title",
-  "subtitle": "One-line hook/tagline",
-  "cards": [ ... 8 to 14 card objects ... ]
+  "subtitle": "One-line hook/tagline",${modeField}
+  "cards": [ ... ${cardCount} card objects ... ]
 }
 
-Each card has "type" plus "title" and "body" (body = 1-3 short, concrete sentences).
+Each card has "type" plus "title" and "body" (body = ${bodyLength}).
 Card types — use a healthy mix, not just concept/fact:
 - "hook": an attention-grabbing opener — why this topic matters. Usually the first card.
 - "concept": explains a core idea or term.
@@ -31,12 +44,13 @@ Card types — use a healthy mix, not just concept/fact:
 - "recap": a closing summary card, body recaps the whole topic in a few sentences. Usually last.
 
 Rules:
-- 8-14 cards total, ordered to read well front-to-back (hook first, recap last).
+- ${cardCount} cards total, ordered to read well front-to-back (hook first, recap last).
 - Include at least one "quiz" card (with "answer") and one "links" card with "items".
-- Keep "body" concise — 1-3 sentences, no fluff.
+- Keep "body" to ${bodyLength} — no fluff.
 - Only include "code"/"lang" on "code" cards, only "answer" on "quiz" cards, only
-  "items" on "links"/"recap" cards.
+  "items" on "links"/"recap" cards.${toneNote}
 - Your entire response must be parseable as a single JSON object.`;
+}
 
 export async function POST(request: Request) {
   const apiKey = process.env.OPENROUTER_API_KEY;
@@ -48,9 +62,11 @@ export async function POST(request: Request) {
   }
 
   let prompt: string;
+  let mode: ModeId | undefined;
   try {
     const body = await request.json();
     prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
+    mode = MODE_IDS.includes(body?.mode) ? (body.mode as ModeId) : undefined;
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -71,7 +87,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         model,
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: buildSystemPrompt(mode) },
           { role: "user", content: `Generate a learning card feed about: ${prompt}` },
         ],
       }),

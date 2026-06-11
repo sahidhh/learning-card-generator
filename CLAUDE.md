@@ -96,9 +96,10 @@ If `mode` is omitted or unrecognized, the app shows no badge and uses default de
   ⋯ menu (paste/example/AI generate/save/exports). `Card.tsx` renders each type; fade-in
   handled by `useInView.ts`.
 - `components/cards/ChatSheet.tsx` + `app/api/generate-cards/route.ts` — "Generate with
-  AI": posts a topic to the route, which calls OpenRouter with a system prompt describing
-  the schema and returns raw text; the client validates it with `parseFeed()`, same as
-  pasted JSON.
+  AI": posts a topic + optional `mode` (chip picker, see "Generation modes") to the route,
+  which calls OpenRouter with a system prompt describing the schema (adjusted per-mode for
+  card count/body length/tone) and returns raw text; the client validates it with
+  `parseFeed()`, same as pasted JSON.
 - `components/shell/` — `BottomNav`, `ToastProvider` (`useToast()`), `SignOutButton`.
 - All visual styling lives in `styles/globals.css` (design tokens + card CSS ported
   verbatim from the legacy app — preserve its look when editing).

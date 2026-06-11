@@ -215,5 +215,13 @@ pre.code code{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#D
 .input{width:100%;background:#060608;color:#D8D2E4;border:1px solid var(--border);border-radius:13px;padding:13px;font-family:var(--body);font-size:14px}
 .input:focus{outline:none;border-color:var(--accent)}
 
+.mode-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:14px 0 8px}
+.mode-picker{display:flex;flex-wrap:wrap;gap:8px}
+.mode-picker .chip{font-family:var(--body);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer}
+.mode-picker .chip:disabled{opacity:.6;cursor:default}
+.mode-picker .chip:not(:disabled):hover{color:var(--text)}
+.mode-picker .chip.active{color:var(--mc,var(--accent));background:var(--mc-soft,rgba(124,108,240,.14));border-color:var(--mc-line,var(--accent))}
+
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}.card{opacity:1;transform:none}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
